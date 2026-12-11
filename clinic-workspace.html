@@ -20,28 +20,19 @@
 <a class="brand" href="https://taclobanbeautified.online/"><span class="brand-mark">TB</span><span><b>TACLOBAN BEAUTIFIED</b><small>CLINIC WORKSPACE</small></span></a>
 <div class="nav-label">WORKSPACE</div>
 <nav class="nav" aria-label="Clinic workspace">
-<button class="active" data-view="overview"><span class="ico">▦</span>Dashboard</button>
-<button data-view="clients"><span class="ico">♙</span>Client Records</button>
-<button data-view="loyalty"><span class="ico">✧</span>Loyalty Club</button>
+<button class="active" data-view="loyalty"><span class="ico">✧</span>Loyalty Card</button>
 <button data-view="appointments"><span class="ico">▣</span>Appointments</button>
-<button data-view="treatments"><span class="ico">✿</span>Treatments & Services</button>
-<button data-view="activity"><span class="ico">◷</span>Activity Logs</button>
-</nav>
-<div class="nav-label">CLINIC</div>
-<nav class="nav">
-<button data-view="reports"><span class="ico">▤</span>Reports & Exports</button>
-<button data-view="settings"><span class="ico">⚙</span>Workspace Guide</button>
+<button data-view="clients"><span class="ico">♙</span>Client Records</button>
 </nav>
 <div class="side-bottom"><b>Private clinic workspace</b>Sign in with an authorized staff account to access protected client and loyalty records.</div>
 </aside>
 <main class="main">
 <div class="topbar"><div class="crumb">TACLOBAN BEAUTIFIED <span> / </span><b id="crumbCurrent">Dashboard</b></div><div class="top-actions"><span class="status">✦ STAFF WORKSPACE</span><a class="site-link" href="https://taclobanbeautified.online/" target="_blank" rel="noopener">View public website ↗</a></div></div>
-<section class="welcome"><div><div class="eyebrow">YOUR CLINIC, BEAUTIFULLY ORGANIZED</div><h1 id="pageTitle">Welcome to your <em>workspace.</em></h1><p id="pageSubtitle">A central place for client records, loyalty visits, and clinic operations.</p></div><div class="date-chip" id="today"></div></section>
+<section class="welcome"><div><div class="eyebrow">YOUR CLINIC, BEAUTIFULLY ORGANIZED</div><h1 id="pageTitle">Welcome to your <em>workspace.</em></h1><p id="pageSubtitle">Three focused tools for your loyalty program, appointments, and client records.</p></div><div class="date-chip" id="today"></div></section>
 <div class="cards">
-<div class="metric"><span class="m-icon">♙</span><small>CLIENT RECORDS</small><strong>Centralized</strong><p>Search and manage member profiles</p></div>
-<div class="metric"><span class="m-icon">✧</span><small>LOYALTY PROGRAM</small><strong>6 visits</strong><p>Digital cards and reward tracking</p></div>
-<div class="metric"><span class="m-icon">▣</span><small>CLINIC OPERATIONS</small><strong>Connected</strong><p>Appointments and service information</p></div>
-<div class="metric"><span class="m-icon">◷</span><small>RECORD KEEPING</small><strong>Auditable</strong><p>Staff activity and export tools</p></div>
+<div class="metric"><span class="m-icon">✧</span><small>01 · LOYALTY CARD</small><strong>6 visits</strong><p>QR check-ins, stamps and rewards</p></div>
+<div class="metric"><span class="m-icon">▣</span><small>02 · APPOINTMENTS</small><strong>Booking desk</strong><p>Manage availability and reservations</p></div>
+<div class="metric"><span class="m-icon">♙</span><small>03 · CLIENT RECORDS</small><strong>Client directory</strong><p>Registration and contact information</p></div>
 </div>
 <section class="workspace">
 <div class="workspace-head"><div><div class="eyebrow" id="sectionKicker">CLINIC OVERVIEW</div><h2 id="sectionTitle">Your clinic workspace</h2><p id="sectionDescription">Choose a section from the navigation to open its tools.</p></div><button class="open-app" id="openApp" type="button">Open in new tab ↗</button></div>
@@ -51,38 +42,47 @@
 </main>
 </div>
 <script>
-(()=>{
 const app='https://0xtexr.github.io/Tacloban-Beautified-Loyalty/';
 const pages={
-overview:['Dashboard','YOUR CLINIC OVERVIEW','Your clinic workspace','Choose a section from the navigation to open its tools.'],
-clients:['Client Records','CLIENT DIRECTORY','Client records & registration','Use the secure member directory to find clients, review contact details, and export records.'],
-loyalty:['Loyalty Club','MEMBER REWARDS','Loyalty cards & rewards','Manage digital loyalty cards, QR check-ins, six-visit progress, and reward redemptions.'],
-appointments:['Appointments','BOOKING WORKFLOW','Appointments','Open the clinic booking page to review the appointment workflow and booking options.'],
-treatments:['Treatments & Services','SERVICE DIRECTORY','Treatments & services','Review the clinic services and treatment information on the public website.'],
-activity:['Activity Logs','AUDIT TRAIL','Membership activity logs','Review recorded check-ins, reward redemptions, and staff-attributed membership activity.'],
-reports:['REPORTING','REPORTS & EXPORTS','Clinic reports & exports','Use the client directory export and membership activity history for clinic reporting.'],
-settings:['WORKSPACE GUIDE','HELP & ACCESS','Workspace guide','Staff access is controlled by the secure loyalty application. Ask the clinic administrator to provision an authorized account.']
+loyalty:['Loyalty Card','LOYALTY & REWARDS','Loyalty card management','Secure member accounts, QR check-ins, six-visit progress, reward redemption, and membership activity.'],
+appointments:['Appointments','BOOKING & SCHEDULING','Appointment management','Appointment management is a separate workspace. Booking records, staff schedules, availability rules, and reminders should be connected to a clinic database before accepting real bookings.'],
+clients:['Client Records','CLIENT DIRECTORY','Client registration & records','Register clients with full name, mobile number and email. Search, view, update, and export client records in one directory.']
 };
-let current='overview';
+let current='loyalty';
 function show(view){
-current=view;const p=pages[view]||pages.overview;
+current=view;const p=pages[view]||pages.loyalty;
 document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
 document.getElementById('crumbCurrent').textContent=p[0];
-document.getElementById('pageTitle').innerHTML=view==='overview'?'Welcome to your <em>workspace.</em>':p[0];
+document.getElementById('pageTitle').innerHTML=p[0];
 document.getElementById('pageSubtitle').textContent=p[3];
 document.getElementById('sectionKicker').textContent=p[1];
 document.getElementById('sectionTitle').textContent=p[2];
 document.getElementById('sectionDescription').textContent=p[3];
 const frame=document.getElementById('appFrame');
-if(view==='appointments'||view==='treatments'){frame.src='https://taclobanbeautified.online/';}
-else if(frame.src!==app){frame.src=app;}
-document.getElementById('openApp').onclick=()=>window.open(frame.src,'_blank','noopener');
+const open=document.getElementById('openApp');
+if(view==='loyalty'){
+  frame.src=app; frame.title='Tacloban Beautified Loyalty Card';
+  open.textContent='Open loyalty card ↗';
+  open.onclick=()=>window.open(app,'_blank','noopener');
+}else if(view==='appointments'){
+  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px Arial;background:#fffdfb;color:#493b3e;padding:8vw;line-height:1.6}main{max-width:650px;margin:auto;border:1px solid #eee3df;border-radius:18px;padding:32px}h1{font:32px Georgia;color:#98636c}small{letter-spacing:2px;color:#98636c;font-weight:bold}li{margin:10px 0}</style></head><body><main><small>02 · APPOINTMENTS</small><h1>Appointment Management</h1><p>This section is reserved for the clinic booking desk.</p><p>The booking module will include:</p><ul><li>Daily, weekly and monthly calendar</li><li>10:00 AM–6:00 PM operating hours and configurable slot lengths</li><li>Automatic prevention of double-bookings</li><li>Client and service selection</li><li>Staff assignment and appointment status</li><li>Reschedule, cancellation and reminder history</li></ul><p><b>Booking is not yet active.</b> Connect the appointment tables and scheduling rules before accepting real bookings.</p></main></body></html>';
+  frame.title='Appointment management setup';
+  open.textContent='Appointment setup';
+  open.onclick=()=>toast('Appointment booking is not live yet.');
+}else{
+  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px Arial;background:#fffdfb;color:#493b3e;padding:8vw;line-height:1.6}main{max-width:650px;margin:auto;border:1px solid #eee3df;border-radius:18px;padding:32px}h1{font:32px Georgia;color:#98636c}small{letter-spacing:2px;color:#98636c;font-weight:bold}label{display:block;margin:14px 0 5px}input{width:100%;padding:12px;border:1px solid #e5d8d5;border-radius:8px;box-sizing:border-box}button{margin-top:20px;padding:12px 18px;background:#ae7881;color:white;border:0;border-radius:8px}</style></head><body><main><small>03 · CLIENT RECORDS</small><h1>Client registration</h1><p>New client details should be saved to the clinic's secure shared database.</p><form onsubmit="event.preventDefault();document.getElementById(\'msg\').textContent=\'Database connection is required before a client record can be saved.\'"><label>Full name</label><input required placeholder="Client full name"><label>Mobile number</label><input type="tel" required placeholder="09XX XXX XXXX"><label>Email address</label><input type="email" required placeholder="client@example.com"><button type="submit">Save client record</button><p id="msg"></p></form></main></body></html>';
+  frame.title='Client records registration preview';
+  open.textContent='Client records setup';
+  open.onclick=()=>toast('Client record saving is not live until connected to the secure database.');
+}
 document.getElementById('sidebar').classList.remove('open');
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 document.getElementById('today').textContent=new Intl.DateTimeFormat('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
 document.getElementById('openApp').onclick=()=>window.open(app,'_blank','noopener');
+function toast(message){alert(message);}
+show('loyalty');
 })();
 </script>
 </body></html>
